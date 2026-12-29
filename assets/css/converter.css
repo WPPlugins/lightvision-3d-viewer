@@ -1,0 +1,132 @@
+/* Converter: Media → Convert 3D model and the window over the block / product editor */
+.lv3c { max-width: 1200px; }
+.lv3c, .lv3c * { box-sizing: border-box; }
+.lv3c [hidden] { display: none !important; }
+.lv3c__intro { max-width: 760px; font-size: 14px; }
+
+.lv3c__drop {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 150px;
+	margin: 16px 0;
+	padding: 24px;
+	border: 2px dashed #c3c4c7;
+	border-radius: 10px;
+	background: #fff;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color .15s, background .15s;
+}
+.lv3c__drop:hover,
+.lv3c__drop:focus,
+.lv3c__drop.is-over { border-color: #2271b1; background: #f0f6fc; outline: none; }
+.lv3c__drop strong { font-size: 15px; }
+.lv3c__drop span { color: #646970; max-width: 620px; }
+.lv3c__drop .lv3c__formats { font-weight: 600; color: #3c434a; }
+.lv3c__zip { margin-top: 4px; font-size: 13px; color: #646970; text-align: left; max-width: 620px; cursor: default; }
+.lv3c__zip summary { cursor: pointer; color: #2271b1; text-align: center; }
+.lv3c__zip p { margin: 6px 0 0; }
+.lv3c__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.lv3c.is-working .lv3c__drop { display: none; }
+
+.lv3c__status {
+	margin: 12px 0;
+	padding: 10px 14px;
+	border-left: 4px solid #2271b1;
+	background: #fff;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+.lv3c__status.is-error { border-left-color: #d63638; }
+.lv3c__status.is-info { border-left-color: #dba617; }
+
+.lv3c__work { display: flex; gap: 24px; align-items: flex-start; margin-top: 16px; }
+.lv3c__preview { flex: 1; min-width: 0; }
+.lv3c__mv {
+	display: block;
+	width: 100%;
+	height: 520px;
+	background: #f5f5f5;
+	border-radius: 10px;
+	--poster-color: #f5f5f5;
+}
+.lv3c__side {
+	width: 340px;
+	flex-shrink: 0;
+	padding: 4px 18px 12px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+}
+.lv3c__file { font-weight: 600; word-break: break-all; }
+.lv3c__stats { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+.lv3c__stats th,
+.lv3c__stats td { padding: 4px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #f0f0f1; }
+.lv3c__stats th { font-weight: 400; color: #646970; padding-right: 10px; }
+.lv3c__stats td { font-weight: 600; }
+.lv3c__hint { color: #646970; font-size: 12px; margin: -4px 0 10px; }
+.lv3c__warn { margin: 8px 0; padding: 8px 10px; background: #fcf9e8; border-left: 3px solid #dba617; font-size: 13px; }
+.lv3c__warn p { margin: 0 0 4px; }
+.lv3c__warn p:last-child { margin: 0; }
+.lv3c__name { width: 100%; }
+.lv3c__done { margin-top: 12px; max-width: 760px; padding: 10px 12px; background: #edfaef; border-left: 3px solid #00a32a; }
+.lv3c__done p { margin: 0 0 8px; }
+.lv3c__code { display: flex; gap: 6px; }
+.lv3c__code input { flex: 1; min-width: 0; font-family: monospace; font-size: 12px; }
+
+.lv3c__cta {
+	max-width: 760px;
+	margin-top: 16px;
+	padding: 4px 18px 10px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+}
+
+.lv3d-upload-hint { margin-top: 10px; }
+
+/* Window over the editor */
+.lv3c-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 160000;   /* above the block editor and the media modal */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(0, 0, 0, .55);
+}
+.lv3c-modal__box {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 1100px;
+	max-height: 100%;
+	background: #f0f0f1;
+	border-radius: 8px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+	overflow: hidden;
+	font-size: 13px;
+	color: #1e1e1e;
+}
+.lv3c-modal__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #fff; border-bottom: 1px solid #dcdcde; }
+.lv3c-modal__head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.lv3c-modal__close { width: 36px; height: 36px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: #50575e; border-radius: 4px; }
+.lv3c-modal__close:hover, .lv3c-modal__close:focus { background: #f0f0f1; color: #1e1e1e; }
+.lv3c-modal__body { padding: 4px 20px 20px; overflow: auto; }
+.lv3c-modal__foot { margin: 0; padding: 10px 20px; background: #fff; border-top: 1px solid #dcdcde; color: #50575e; font-size: 13px; }
+.lv3c--modal .lv3c__cta { max-width: none; }
+.lv3c--modal { max-width: none; }
+.lv3c--modal .lv3c__drop { min-height: 260px; }
+.lv3c--modal .lv3c__mv { height: 460px; }
+.lv3c--modal .lv3c__side p { margin: 0 0 12px; }
+
+@media (max-width: 1000px) {
+	.lv3c-modal { padding: 0; }
+	.lv3c-modal__box { border-radius: 0; height: 100%; }
+	.lv3c__work { flex-direction: column; }
+	.lv3c__preview, .lv3c__side { width: 100%; box-sizing: border-box; }
+	.lv3c__mv { height: 380px; }
+}

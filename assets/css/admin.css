@@ -1,0 +1,7 @@
+/* Settings → 3D & AR Viewer */
+.lv3d-admin__cols { display: flex; gap: 24px; align-items: flex-start; }
+.lv3d-admin__main { flex: 1; min-width: 0; }
+.lv3d-admin__side { width: 300px; flex-shrink: 0; margin-top: 20px; }
+.lv3d-admin__card { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 4px 18px 8px; margin-bottom: 16px; }
+.lv3d-admin__card h3 { margin-top: 14px; }
+@media (max-width: 960px) { .lv3d-admin__cols { flex-direction: column; } .lv3d-admin__side { width: auto; } }
